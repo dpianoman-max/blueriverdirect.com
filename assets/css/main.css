@@ -12,14 +12,21 @@
    box-sizing: border-box;
 }
 
+/* Black lives on <html> only. It propagates to the canvas and paints beneath
+   everything, so it is a fallback while the video loads. Putting it on <body>
+   too would paint over the video, which sits at z-index: -9999. */
+html {
+   background-color: #000;
+}
+
 html,
 body {
    height: 100%;
    margin: 0;
    padding: 0;
+   overflow: hidden;
    color: #fff;
    font-family: 'Gotham', "Helvetica Neue", Helvetica, Arial, sans-serif;
-   background-color: #000;
 }
 
 
@@ -31,16 +38,14 @@ video {
    margin: 0;
    padding: 0;
    position: fixed;
-   top: 50%;
-   left: 50%;
+   top: 0;
+   left: 0;
    z-index: -9999;
-   min-width: 100%;
-   min-height: 100%;
-   width: auto;
-   height: auto;
-   -webkit-transform: translate(-50%, -50%);
-   -ms-transform: translate(-50%, -50%);
-   transform: translate(-50%, -50%);
+   width: 100vw;
+   height: 100vh;
+   height: 100dvh;
+   object-fit: cover;
+   object-position: center center;
 }
 
 
@@ -69,7 +74,7 @@ header {
 ========*/
 
 footer {
-   position: absolute;
+   position: fixed;
    right: 0;
    bottom: 0;
    padding: 0 15px;
