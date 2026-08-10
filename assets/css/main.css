@@ -1,0 +1,108 @@
+@font-face {
+   font-family: 'Gotham';
+   src: url('../fonts/Gotham-Book.woff2') format('woff2'),
+        url('../fonts/Gotham-Book.woff') format('woff'),
+        url('../fonts/Gotham-Book.ttf') format('truetype');
+   font-weight: 500;
+   font-style: normal;
+   font-display: swap;
+}
+
+* {
+   box-sizing: border-box;
+}
+
+html,
+body {
+   height: 100%;
+   margin: 0;
+   padding: 0;
+   color: #fff;
+   font-family: 'Gotham', "Helvetica Neue", Helvetica, Arial, sans-serif;
+   background-color: #000;
+}
+
+
+/*******************
+** Video Background
+*******************/
+
+video {
+   margin: 0;
+   padding: 0;
+   position: fixed;
+   top: 50%;
+   left: 50%;
+   z-index: -9999;
+   min-width: 100%;
+   min-height: 100%;
+   width: auto;
+   height: auto;
+   -webkit-transform: translate(-50%, -50%);
+   -ms-transform: translate(-50%, -50%);
+   transform: translate(-50%, -50%);
+}
+
+
+/*Header
+========*/
+
+header {
+   padding: 0 15px;
+   text-align: right;
+}
+
+.logo h2 {
+   font-size: 33px;
+   font-weight: 500;
+   margin: 20px 0 10px;
+}
+
+.logo img {
+   max-width: 160px;
+   width: 100%;
+   height: auto;
+}
+
+
+/*Footer
+========*/
+
+footer {
+   position: absolute;
+   right: 0;
+   bottom: 0;
+   padding: 0 15px;
+   text-align: right;
+}
+
+.copyright p {
+   color: black;
+   font-size: 22px;
+   margin: 0 0 10px;
+}
+
+.copyright p a {
+   font-size: 22px;
+   color: rgba(43, 230, 242, 1);
+   text-decoration: none;
+}
+
+
+/*Small screens
+===============*/
+
+@media (max-width: 767px) {
+   .logo h2 {
+      font-size: 22px;
+   }
+
+   .logo img {
+      max-width: 120px;
+   }
+
+   .copyright p,
+   .copyright p a {
+      font-size: 18px;
+   }
+}
